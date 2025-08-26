@@ -1,0 +1,83 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>VAT CALCULATOR</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+            h1 {
+                text-align: center;
+            }
+            .container {
+                max-width: 600px;
+                margin: auto;
+                background: white;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            label {
+                display: block;
+                margin-bottom: 8px;
+            }
+            input[type="number"] {
+                width: 100%;
+                padding: 8px;
+                margin-bottom: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+            button {
+                width: 100%;
+                padding: 10px;
+                background-color: #28a745;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: #218838;
+            }
+            .result {
+                margin-top: 20px;
+                padding: 10px;
+                background-color: #e9ecef;
+                border-radius: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>VAT Calculator</h1>
+            <label for="amount">Amount (without VAT):</label>
+            <input type="number" id="amount" placeholder="Enter amount">
+            <label for="vat">VAT Percentage:</label>
+            <input type="number" id="vat" placeholder="Enter VAT percentage">
+            <button id="calculate">Calculate VAT</button>
+            <div class="result" id="result" style="display: none;"></div>
+        </div>
+        <script>
+            document.getElementById('calculate').addEventListener('click', function() {
+                const amount = parseFloat(document.getElementById('amount').value);
+                const vat = parseFloat(document.getElementById('vat').value);
+                if (!isNaN(amount) && !isNaN(vat)) {
+                    const vatAmount = (amount * vat) / 100;
+                    const totalAmount = amount + vatAmount;
+                    document.getElementById('result').innerHTML = `
+                        <strong>VAT Amount:</strong> ${vatAmount.toFixed(2)}<br>
+                        <strong>Total Amount (with VAT):</strong> ${totalAmount.toFixed(2)}
+                    `;
+                    document.getElementById('result').style.display = 'block';
+                } else {
+                    alert('Please enter valid numbers');
+                }
+            });
+        </script>
+    </body>
+</html>
